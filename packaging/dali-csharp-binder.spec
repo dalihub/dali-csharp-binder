@@ -50,7 +50,7 @@ BuildRequires:  pkgconfig(libtzplatform-config)
 
 BuildRequires: pkgconfig
 BuildRequires: cmake
-BuildRequires: gawk
+BuildRequires: awk
 %if "%{_vd_cfg_product_type}" != "AUDIO" && "%{_vd_cfg_product_type}" !="AV"
 %define rive_animation_view 1
 %endif
