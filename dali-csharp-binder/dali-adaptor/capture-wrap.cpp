@@ -406,6 +406,8 @@ SWIGEXPORT void* SWIGSTDCALL CSharp_Dali_Capture_GetNativeImageSource(void* jarg
         }
         else if(Dali::DevelNativeImage::SetPixels(*nativeImage, capturedBuffer.GetBuffer(), capturedBuffer.GetPixelFormat()))
         {
+          // The copy holds the same colors as the captured buffer, so it declares what the buffer does.
+          nativeImage->SetAlphaPreMultiplied(capturedBuffer.IsAlphaPreMultiplied());
           handle->Ptr = nativeImage;
         }
       }
