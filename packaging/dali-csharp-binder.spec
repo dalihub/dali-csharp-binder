@@ -37,7 +37,7 @@
 Name: dali3-csharp-binder
 Summary: The DALI Csharp Binder
 Version: 3.0.1
-Release: 26112518
+Release: 1
 Group: uifw/graphic
 License: Apache-2.0 and Zlib
 Source: %{name}-%{version}.tar.xz
