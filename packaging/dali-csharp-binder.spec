@@ -36,7 +36,7 @@
 
 Name: dali3-csharp-binder
 Summary: The DALI Csharp Binder
-Version: 3.0.1
+Version: 3.0.2
 Release: 1
 Group: uifw/graphic
 License: Apache-2.0 and Zlib
@@ -50,7 +50,7 @@ BuildRequires:  pkgconfig(libtzplatform-config)
 
 BuildRequires: pkgconfig
 BuildRequires: cmake
-BuildRequires: gawk
+BuildRequires: awk
 %if "%{_vd_cfg_product_type}" != "AUDIO" && "%{_vd_cfg_product_type}" !="AV"
 %define rive_animation_view 1
 %endif

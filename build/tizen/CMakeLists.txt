@@ -216,6 +216,11 @@ INCLUDE_DIRECTORIES(
 
 ADD_LIBRARY(${name} SHARED ${SOURCES})
 
+# The binder converts opaque C# pointers to native types throughout its wrappers.
+IF(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  TARGET_COMPILE_OPTIONS(${name} PRIVATE -Wno-cast-align)
+ENDIF()
+
 TARGET_LINK_LIBRARIES(${name}
                       ${DALI_LDFLAGS}
                       ${REQUIRED_LIBS})
