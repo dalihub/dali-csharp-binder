@@ -246,15 +246,15 @@ CXXFLAGS="$CXXFLAGS  -DOVER_TIZEN_VERSION_7"
 CXXFLAGS="$CXXFLAGS  -DOVER_TIZEN_VERSION_11"
 cmake_flags="$cmake_flags  -DENABLE_LEGACY_BINDER_BUILD=OFF"
 %else
-cmake_flags+=" -DENABLE_LEGACY_BINDER_BUILD=ON"
+cmake_flags="${cmake_flags} -DENABLE_LEGACY_BINDER_BUILD=ON"
 %endif
 
 %endif
 
 %if "%{vd_asan}" == "1" || "%{asan}" == "1"
-CFLAGS+=" -fsanitize=address"
-CXXFLAGS+=" -fsanitize=address"
-LDFLAGS+=" -fsanitize=address"
+CFLAGS="${CFLAGS} -fsanitize=address"
+CXXFLAGS="${CXXFLAGS} -fsanitize=address"
+LDFLAGS="${LDFLAGS} -fsanitize=address"
 %endif
 
 %if 0%{?enable_debug}
