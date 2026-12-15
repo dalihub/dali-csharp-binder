@@ -8796,8 +8796,7 @@ SWIGEXPORT int SWIGSTDCALL CSharp_Dali_FIRST_VALID_PIXEL_FORMAT_get()
   int                 jresult;
   Dali::Pixel::Format result;
 
-  // Dali::Pixel::FIRST_VALID_PIXEL_FORMAT was removed from dali-core.
-  result  = Dali::Pixel::A8;
+  result  = (Dali::Pixel::Format)(Dali::Pixel::Format)Dali::Pixel::FIRST_VALID_PIXEL_FORMAT;
   jresult = (int)result;
   return jresult;
 }
@@ -8807,8 +8806,7 @@ SWIGEXPORT int SWIGSTDCALL CSharp_Dali_LAST_VALID_PIXEL_FORMAT_get()
   int                 jresult;
   Dali::Pixel::Format result;
 
-  // Dali::Pixel::LAST_VALID_PIXEL_FORMAT was removed from dali-core.
-  result  = Dali::Pixel::CHROMINANCE_V;
+  result  = (Dali::Pixel::Format)(Dali::Pixel::Format)Dali::Pixel::LAST_VALID_PIXEL_FORMAT;
   jresult = (int)result;
   return jresult;
 }
