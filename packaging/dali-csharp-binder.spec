@@ -36,7 +36,7 @@
 
 Name: dali3-csharp-binder
 Summary: The DALI Csharp Binder
-Version: 3.0.3
+Version: 3.0.4
 Release: 1
 Group: uifw/graphic
 License: Apache-2.0 and Zlib
@@ -70,9 +70,6 @@ BuildRequires: pkgconfig(dali3-extension-rive-animation-view)
 %endif
 BuildRequires: pkgconfig(dali3-widget-viewer)
 BuildRequires: pkgconfig(libtbm)
-%if 0%{?tizen_version_major} < 11
-BuildRequires: pkgconfig(ecore-wl2)
-%endif
 
 # For ASAN test
 %if "%{vd_asan}" == "1" || "%{asan}" == "1"
@@ -228,13 +225,6 @@ cmake_flags=" -DENABLE_WAYLAND=ON"
 # Use this conditional when Tizen version is 5.x or greater
 %if 0%{?tizen_version_major} >= 5
 CXXFLAGS="$CXXFLAGS  -DOVER_TIZEN_VERSION_5"
-
-# Need Ecore-Wayland2 when Tizen version is 5.x or greater, and less than 11.x
-%if 0%{?tizen_version_major} < 11
-CFLAGS="$CFLAGS  -DECORE_WL2 -DEFL_BETA_API_SUPPORT"
-CXXFLAGS="$CXXFLAGS  -DECORE_WL2 -DEFL_BETA_API_SUPPORT"
-cmake_flags="$cmake_flags  -DENABLE_ECORE_WAYLAND2=ON"
-%endif
 %endif
 
 # Use this conditional when Tizen version is 7.x or greater
@@ -246,15 +236,15 @@ CXXFLAGS="$CXXFLAGS  -DOVER_TIZEN_VERSION_7"
 CXXFLAGS="$CXXFLAGS  -DOVER_TIZEN_VERSION_11"
 cmake_flags="$cmake_flags  -DENABLE_LEGACY_BINDER_BUILD=OFF"
 %else
-cmake_flags+=" -DENABLE_LEGACY_BINDER_BUILD=ON"
+cmake_flags="${cmake_flags} -DENABLE_LEGACY_BINDER_BUILD=ON"
 %endif
 
 %endif
 
 %if "%{vd_asan}" == "1" || "%{asan}" == "1"
-CFLAGS+=" -fsanitize=address"
-CXXFLAGS+=" -fsanitize=address"
-LDFLAGS+=" -fsanitize=address"
+CFLAGS="${CFLAGS} -fsanitize=address"
+CXXFLAGS="${CXXFLAGS} -fsanitize=address"
+LDFLAGS="${LDFLAGS} -fsanitize=address"
 %endif
 
 %if 0%{?enable_debug}
